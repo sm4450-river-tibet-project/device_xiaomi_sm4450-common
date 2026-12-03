@@ -174,7 +174,6 @@ tz_log.ko
 qce50.ko
 qcedev-mod.ko
 binder_prio.ko
-ipa_fmwk.ko
 usb_bam.ko
 sps_drv.ko
 qcom_pil_info.ko
@@ -264,8 +263,6 @@ camera.ko
 gsim.ko
 ipam.ko
 ipanetm.ko
-rndisipam.ko
-ipa_clientsm.ko
 rmnet_core.ko
 rmnet_ctl.ko
 rmnet_offload.ko

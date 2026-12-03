@@ -90,6 +90,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/synx-kernel \
     qcom/opensource/camera-kernel \
     qcom/opensource/datarmnet-ext/mem \
+    qcom/opensource/dataipa/drivers/platform/msm \
     qcom/opensource/datarmnet/core \
     qcom/opensource/datarmnet-ext/aps \
     qcom/opensource/datarmnet-ext/offload \
