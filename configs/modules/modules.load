@@ -1,6 +1,5 @@
 msm_sysstats.ko
 zsmalloc.ko
-lzo-rle.ko
 msm_show_resume_irq.ko
 mhi_dev_uci.ko
 mhi.ko
@@ -48,7 +47,6 @@ memlat.ko
 bwmon.ko
 qcom_logbuf_vendor_hooks.ko
 panel_event_notifier.ko
-hung_task_enh.ko
 qfprom-sys.ko
 qcom_pm8008-regulator.ko
 qpnp-lcdb-regulator.ko
@@ -159,8 +157,6 @@ qrtr-smd.ko
 qrtr-mhi.ko
 qrtr-gunyah.ko
 qca_cld3_adrastea.ko
-qca_cld3_adrastea.ko
-wsa883x_dlkm.ko
 camera.ko
 gsim.ko
 ipam.ko

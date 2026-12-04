@@ -172,3 +172,117 @@ as one either.
     usb_bam.ko
     usb_f_diag.ko
 
+
+
+## The other two load lists
+
+The same reconciliation was applied to the ramdisk lists, which had the same
+problem: they carry the stock names (`gcc-parrot`, `pinctrl-parrot`,
+`dispcc-parrot`, `qnoc-parrot`, `ufs_qcom`, `tmecom-intf`, ...) while this tree
+builds the `-sm4450` names, so they were rewritten by the same rule.
+
+`modules.load.vendorboot`: 93 -> 71 (9 renamed, 17 dropped).
+Dropped because nothing in this tree builds them:
+
+    sched-walt.ko
+    mem-hooks.ko
+    mem-offline.ko
+    msm-geni-se.ko
+    sdhci-msm-scaling.ko
+    phy-qcom-ufs-qmp-v4-parrot.ko
+    gh_arm_drv.ko
+    regmap-spmi.ko
+    rtc-pm8xxx.ko
+    crypto-qti-common.ko
+    crypto-qti-hwkm.ko
+    hwkm.ko
+    miev.ko
+    mi_memory.ko
+    simtray.ko
+    trigger_panic.ko
+    gaea.ko
+
+`modules.load.recovery`: 315 -> 231 (19 renamed, 76 dropped).
+Dropped:
+
+    sched-walt.ko
+    mem-hooks.ko
+    mem-offline.ko
+    msm-geni-se.ko
+    sdhci-msm-scaling.ko
+    phy-qcom-ufs-qmp-v4-parrot.ko
+    gh_arm_drv.ko
+    regmap-spmi.ko
+    rtc-pm8xxx.ko
+    crypto-qti-common.ko
+    crypto-qti-hwkm.ko
+    hwkm.ko
+    miev.ko
+    mi_memory.ko
+    simtray.ko
+    trigger_panic.ko
+    gaea.ko
+    lzo.ko
+    lzo-rle.ko
+    mhi_dev_netdev.ko
+    mhi_dev_dtr.ko
+    phy-qcom-ufs-qmp-v4-lahaina.ko
+    phy-qcom-ufs-qmp-v4-diwali.ko
+    phy-qcom-ufs-qmp-v4-cape.ko
+    phy-qcom-ufs-qmp-v4-anarok.ko
+    phy-qcom-ufs-qmp-v3.ko
+    phy-qcom-ufs-qmp-14nm.ko
+    pwm-qti-lpg.ko
+    videocc-parrot.ko
+    gpi.ko
+    subsystem_sleep_stats.ko
+    soc_sleep_stats.ko
+    qcom_rimps.ko
+    smcinvoke_mod.ko
+    glink_probe.ko
+    qpnp-pbs.ko
+    guestvm_loader.ko
+    hyp_core_ctl.ko
+    rimps_log.ko
+    plh_scmi.ko
+    shared_rail_scmi.ko
+    qdss_bridge.ko
+    pmu_scmi.ko
+    cpufreq_stats_scmi.ko
+    qcom_sync_file.ko
+    hung_task_enh.ko
+    msm_rng.ko
+    hdcp.ko
+    qseecom-mod.ko
+    bootinfo.ko
+    perf_helper.ko
+    nfc_i2c.ko
+    spmi-glink-debug.ko
+    usb_f_diag.ko
+    qpnp-power-on.ko
+    qcom_ipc_lite.ko
+    radio-i2c-rtc6226-qca.ko
+    qti_battery_charger_main.ko
+    schgm-flash.ko
+    qti-adc-tm.ko
+    btpower.ko
+    bt_fm_slim.ko
+    cpumaxfreq.ko
+    leds-qti-tri-led.ko
+    leds-qpnp-flash-v2.ko
+    pmu_vendor.ko
+    plh_vendor.ko
+    cpufreq_stats_vendor.ko
+    shared_rail_vendor.ko
+    binder_prio.ko
+    ipa_fmwk.ko
+    usb_bam.ko
+    qcom_esoc.ko
+    gh_virtio_backend.ko
+    icc-test.ko
+    coresight-hwevent.ko
+
+`modules.load`: dropped lzo-rle.ko, hung_task_enh.ko, wsa883x_dlkm.ko
+
+None of these are hidden: they are the drivers whose sources are absent from
+kernel/xiaomi/sky. Anything that comes back needs the sources, not a config.
