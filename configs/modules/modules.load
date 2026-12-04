@@ -96,7 +96,6 @@ fpc1020_platform_tee.ko
 gf_spi.ko
 i2c-msm-geni.ko
 ir-spi.ko
-synx-driver.ko
 qcom-pon.ko
 reboot-mode.ko
 qcom-spmi-temp-alarm.ko
@@ -171,3 +170,17 @@ rmnet_aps.ko
 rmnet_sch.ko
 msm_drm.ko
 msm-mmrm.ko
+coresight-qmi.ko
+cpu_phys_log_map.ko
+crm-v2.ko
+debug_symbol.ko
+gunyah_loader.ko
+llcc-qcom.ko
+mhi_dtr.ko
+msm_gpi.ko
+qcom_pdr_msg.ko
+qcom_scmi_client.ko
+qcom_stats.ko
+qcom_va_minidump.ko
+qti_pmic_glink.ko
+rfkill.ko
