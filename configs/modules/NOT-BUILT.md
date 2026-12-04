@@ -174,6 +174,28 @@ as one either.
 
 
 
+## Why audio cannot be turned back on with a config change
+
+The `audio-kernel` external module produced no `.ko` at all. Three reasons, all in
+that tree:
+
+1. It has **no `Kbuild`** — only a Soong `Android.mk`/`Makefile`. The kbuild path
+   (`make -C kernel M=<dir> modules`) reads `Kbuild`, finds none, and builds
+   nothing. That alone explains zero audio modules.
+2. The upstream `Kbuild` selects its configuration with
+   `ifeq ($(CONFIG_ARCH_SUN), y)` -> `config/sunauto.conf`. This kernel sets
+   `CONFIG_ARCH_RAVELIN`, so even with a Kbuild copied in, no conf would load.
+3. That `Kbuild` also carries OnePlus paths and a subdirectory from another
+   kernel tree: `-I$(AUDIO_ROOT)/../../../oplus/kernel/audio/oplus_audio_daemon`,
+   `.../oplus/kernel/audio/codecs/sipa`, and `obj-y += oplus/` (a symlink into
+   that tree). Those have to be stripped the same way as the WLAN platform
+   driver.
+
+To restore audio: bring in a complete `audio-kernel` for this platform, add a
+`ravelin` conf equivalent to `sunauto.conf`, wire the Kbuild to
+`CONFIG_ARCH_RAVELIN`, and drop the oplus pieces. Then re-add the 36 audio
+entries to the load lists.
+
 ## The other two load lists
 
 The same reconciliation was applied to the ramdisk lists, which had the same
