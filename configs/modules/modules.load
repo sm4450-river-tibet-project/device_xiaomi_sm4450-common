@@ -13,7 +13,6 @@ debugcc-sm4450.ko
 gpucc-sm4450.ko
 clk-spmi-pmic-div.ko
 bam_dma.ko
-gpi.ko
 qcom_cpuss_sleep_stats.ko
 mdt_loader.ko
 cdsp-loader.ko
