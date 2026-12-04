@@ -234,6 +234,7 @@ crm-v2.ko
 debug_symbol.ko
 deferred-free-helper.ko
 gh_rm_heap_manager.ko
+mem-prot.ko
 gunyah_loader.ko
 icc-clk.ko
 llcc-qcom.ko
