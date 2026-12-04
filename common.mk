@@ -396,5 +396,18 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
     frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml
 
+# The vendor image this device runs declares ro.board.api_level=31, i.e. FCM
+# level 6 (S). This platform ships no framework compatibility matrix below
+# level 7, and a device manifest at level >= T (7) may not carry an explicit
+# <kernel target-level>, so the actual pairing here -- a level-6 vendor image
+# with a 6.x kernel line -- has no VINTF representation at all: the kernel
+# requirement lookup finds no entry for this kernel version at any shipped
+# level. Keep the HAL compatibility check, which is what validates the vendor
+# manifest against the device matrix, and skip only the OTA kernel-version
+# comparison. That comparison cannot affect this device: the ROM ships its own
+# kernel and module set, so no OTA ever revalidates them against the stock
+# vendor image.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/xiaomi/sm4450-common/sm4450-common-vendor.mk)
