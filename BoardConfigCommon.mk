@@ -225,17 +225,14 @@ TARGET_PRODUCT_PROP += $(COMMON_PATH)/configs/props/product.prop
 
 # A/B
 AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += \
+AB_OTA_PARTITIONS := \
     boot \
     dtbo \
     odm \
     product \
     recovery \
     system \
-    system_dlkm \
     system_ext \
-    vbmeta \
-    vbmeta_system \
     vendor \
     vendor_boot \
     vendor_dlkm
