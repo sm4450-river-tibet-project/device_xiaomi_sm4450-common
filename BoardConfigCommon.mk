@@ -34,13 +34,8 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_RAMDISK_USE_LZ4 := true
-TARGET_NEEDS_DTBOIMAGE := true
-BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
-
-# merge_dtbs flow: dtb.img is built first (it creates DTB_OBJ/{base,out} and
-# runs merge_dtbs.py), and dtbo.img then packs the *.dtbo that flow produced.
-# Without BOARD_INCLUDE_DTB_IN_BOOTIMG the dtb.img rule never runs, so
-# DTB_OBJ/out does not exist and mkdtboimg gets an empty file list.
+# dtb.img/vendor_boot dtb come from the prebuilt stock DT (see sky/BoardConfig.mk).
+# BOARD_INCLUDE_DTB_IN_BOOTIMG gates the dtb.img rule in build/make/core/Makefile.
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 TARGET_KERNEL_DTB := dtbs
 
