@@ -48,7 +48,7 @@ bwmon.ko
 qcom_logbuf_vendor_hooks.ko
 panel_event_notifier.ko
 qfprom-sys.ko
-qcom_pm8008-regulator.ko
+qcom-pm8008-regulator.ko
 qpnp-lcdb-regulator.ko
 hvc_gunyah.ko
 frpc-adsprpc.ko
