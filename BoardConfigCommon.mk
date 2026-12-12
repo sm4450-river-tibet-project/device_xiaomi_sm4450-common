@@ -228,6 +228,8 @@ AB_OTA_PARTITIONS := \
     recovery \
     system \
     system_ext \
+    vbmeta \
+    vbmeta_system \
     vendor \
     vendor_boot \
     vendor_dlkm
